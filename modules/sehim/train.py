@@ -7,6 +7,7 @@ SEHİM MODÜLÜ — Eğitim betiği.
 Sonra test edin:                  python tools/test_modul.py sehim
 """
 import sys
+from functools import partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -40,10 +41,6 @@ SINIRLAR = [
     "Eğitim verisindeki eleman boyutları, açıklık/kesit oranları, malzeme özellikleri ve yükleme aralıklarının dışındaki uç değerlerde sehim tahmin güvenilirliği düşebilir.",
     "Tahminler veri setindeki kayıtlarla sınırlıdır; ilgili yapısal tasarım yönetmelikleri ve detaylı sonlu eleman analizlerinin yerine geçmez.",
 ]
-
-
-def _pozitif_sinirla(y):
-    return np.maximum(0.0, np.asarray(y, dtype=float))
 
 
 def _on_isleme_olustur(X, olcekli=False):
@@ -101,10 +98,11 @@ def _aday_olustur(ad, X):
     else:
         raise ValueError(f"Bilinmeyen aday: {ad}")
 
+    sinirla = partial(np.clip, a_min=0.0, a_max=None)
     return TransformedTargetRegressor(
         regressor=temel,
-        func=_pozitif_sinirla,
-        inverse_func=_pozitif_sinirla,
+        func=sinirla,
+        inverse_func=sinirla,
         check_inverse=False,
     )
 
