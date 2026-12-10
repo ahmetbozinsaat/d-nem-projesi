@@ -1,0 +1,90 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 300.0,
+      "max": 3495.0,
+      "medyan": 1830.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2020.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Mersin"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 12695967.300676081,
+    "rmse": 18931676.6398332,
+    "r2": 0.9324798285459293
+  },
+  "taban": {
+    "mae": 59196172.84375,
+    "rmse": 72909391.69484454,
+    "r2": -0.0014339952731245997
+  },
+  "algoritma": "GradientBoostingRegressor",
+  "parametreler": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "random_state": 42
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisindeki metraj, birim fiyat düzeyi, malzeme/işçilik kalemleri ve proje ölçeği aralıklarının dışındaki uç değerlerde maliyet tahmin güvenilirliği düşebilir.",
+    "Tahminler veri setindeki kayıtlarla sınırlıdır; güncel piyasa rayiçleri, metraj/keşif özetleri ve detaylı bütçe analizlerinin yerine geçmez."
+  ],
+  "veri_ozeti": "403ff6eb81beb3ba407834d0f0ea50bd5a9785cfbcdafa828fdecc3a0dc3494e",
+  "paket_no": 2023232024,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
