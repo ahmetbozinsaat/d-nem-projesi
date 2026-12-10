@@ -1,0 +1,105 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 120.2,
+      "max": 534.1,
+      "medyan": 310.0
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 299.7,
+      "medyan": 59.8
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 197.7,
+      "medyan": 22.700000000000003
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.1,
+      "max": 224.7,
+      "medyan": 169.3
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 20.0,
+      "medyan": 6.8100000000000005
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 843.2,
+      "max": 1345.6,
+      "medyan": 1075.75
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 466.9,
+      "max": 874.7,
+      "medyan": 640.3
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.748484080608644,
+    "rmse": 4.811359927588049,
+    "r2": 0.9190907668566479
+  },
+  "taban": {
+    "mae": 14.01302609375,
+    "rmse": 16.969089180737665,
+    "r2": -0.006420456428029686
+  },
+  "algoritma": "GradientBoostingRegressor",
+  "parametreler": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "min_samples_leaf": 5,
+    "random_state": 42
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisindeki karışım bileşenleri (çimento, cüruf, kül, su, süperakışkanlaştırıcı, agrega) ve kür yaşı aralıklarının dışındaki uç değerlerde tahmin güvenilirliği düşebilir.",
+    "Dayanım yalnızca karışım oranları ve numune yaşına göre tahmin edilir; sahadaki sıkıştırma kalitesi, kür sıcaklığı/nemi veya test yükleme hızı gibi saha koşulları modele dahil değildir."
+  ],
+  "veri_ozeti": "40f46d0b185ea78c49c3b6f91324876189941300f6bece060f01bddfbb3eb2f9",
+  "paket_no": 2023232024,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
