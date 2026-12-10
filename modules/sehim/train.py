@@ -11,8 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
@@ -41,6 +42,10 @@ SINIRLAR = [
 ]
 
 
+def _pozitif_sinirla(y):
+    return np.maximum(0.0, np.asarray(y, dtype=float))
+
+
 def _on_isleme_olustur(X, olcekli=False):
     sayisal_sutunlar = X.select_dtypes(include=["number"]).columns.tolist()
     kategorik_sutunlar = [c for c in X.columns if c not in sayisal_sutunlar]
@@ -65,15 +70,15 @@ def _on_isleme_olustur(X, olcekli=False):
 
 def _aday_olustur(ad, X):
     if ad == "ridge":
-        return Pipeline([
+        temel = Pipeline([
             ("prep", _on_isleme_olustur(X, olcekli=True)),
             ("model", Ridge(
                 alpha=PARAMETRELER["ridge_alpha"],
                 random_state=PARAMETRELER["random_state"],
             )),
         ])
-    if ad == "rf":
-        return Pipeline([
+    elif ad == "rf":
+        temel = Pipeline([
             ("prep", _on_isleme_olustur(X, olcekli=False)),
             ("model", RandomForestRegressor(
                 n_estimators=PARAMETRELER["rf_n_estimators"],
@@ -82,8 +87,8 @@ def _aday_olustur(ad, X):
                 random_state=PARAMETRELER["random_state"],
             )),
         ])
-    if ad == "gbr":
-        return Pipeline([
+    elif ad == "gbr":
+        temel = Pipeline([
             ("prep", _on_isleme_olustur(X, olcekli=False)),
             ("model", GradientBoostingRegressor(
                 n_estimators=PARAMETRELER["gbr_n_estimators"],
@@ -93,7 +98,15 @@ def _aday_olustur(ad, X):
                 random_state=PARAMETRELER["random_state"],
             )),
         ])
-    raise ValueError(f"Bilinmeyen aday: {ad}")
+    else:
+        raise ValueError(f"Bilinmeyen aday: {ad}")
+
+    return TransformedTargetRegressor(
+        regressor=temel,
+        func=_pozitif_sinirla,
+        inverse_func=_pozitif_sinirla,
+        check_inverse=False,
+    )
 
 
 def main():
