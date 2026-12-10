@@ -1,0 +1,89 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.4
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 95.4,
+      "medyan": 27.1
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 35.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 21.2,
+      "max": 158.6,
+      "medyan": 88.9
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.898876404494382,
+    "recall_pozitif": 0.8938053097345132,
+    "precision_pozitif": 0.8706896551724138
+  },
+  "taban": {
+    "accuracy": 0.5767790262172284,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "LogisticRegression",
+  "parametreler": {
+    "C": 1.0,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "n_egitim": 267,
+  "sinirlar": [
+    "Eğitim verisindeki zemin özellikleri, yeraltı suyu seviyesi ve sismik parametre aralıklarının dışındaki uç değerlerde sınıflandırma güvenilirliği düşebilir.",
+    "Tahminler veri setindeki kayıtlarla sınırlıdır; sahaya özel detaylı sondaj/CPT verileri ve yerel mikrobölgeleme etütlerinin yerine geçmez."
+  ],
+  "veri_ozeti": "96fffc7eb4b64db4dab8da10490a4341141c415723494869db542c2052c17f04",
+  "paket_no": 2023232024,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
