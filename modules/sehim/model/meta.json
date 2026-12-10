@@ -1,0 +1,101 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "IPE"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 12.0,
+      "medyan": 7.2
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.2,
+      "max": 80.0,
+      "medyan": 44.7
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 149.7,
+      "medyan": 60.0
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.24
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.53
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 6.407750520992311,
+    "rmse": 10.283199975670781,
+    "r2": 0.8304054333030981
+  },
+  "taban": {
+    "mae": 19.542551578125,
+    "rmse": 24.98912098180684,
+    "r2": -0.0015147062108107345
+  },
+  "algoritma": "GradientBoostingRegressor",
+  "parametreler": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "random_state": 42
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisindeki eleman boyutları, açıklık/kesit oranları, malzeme özellikleri ve yükleme aralıklarının dışındaki uç değerlerde sehim tahmin güvenilirliği düşebilir.",
+    "Tahminler veri setindeki kayıtlarla sınırlıdır; ilgili yapısal tasarım yönetmelikleri ve detaylı sonlu eleman analizlerinin yerine geçmez."
+  ],
+  "veri_ozeti": "375fe3e530187a49bd0252223f9965d4a7f033a523e4937fb74203f8814bcde1",
+  "paket_no": 2023232024,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
