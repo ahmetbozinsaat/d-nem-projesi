@@ -11,10 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from core.yardimci import cv_olc, model_kaydet, taban_olc, veri_yukle
 
@@ -39,10 +42,32 @@ SINIRLAR = [
 ]
 
 
-def _aday_olustur(ad):
+def _on_isleme_olustur(X, olcekli=False):
+    sayisal_sutunlar = X.select_dtypes(include=["number"]).columns.tolist()
+    kategorik_sutunlar = [c for c in X.columns if c not in sayisal_sutunlar]
+
+    adimlar = []
+
+    if sayisal_sutunlar:
+        sayisal_adimlar = [("imputer", SimpleImputer(strategy="median"))]
+        if olcekli:
+            sayisal_adimlar.append(("scaler", StandardScaler()))
+        adimlar.append(("sayisal", Pipeline(sayisal_adimlar), sayisal_sutunlar))
+
+    if kategorik_sutunlar:
+        kategorik_adimlar = [
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+        ]
+        adimlar.append(("kategorik", Pipeline(kategorik_adimlar), kategorik_sutunlar))
+
+    return ColumnTransformer(transformers=adimlar, remainder="drop")
+
+
+def _aday_olustur(ad, X):
     if ad == "lr":
         return Pipeline([
-            ("scaler", StandardScaler()),
+            ("prep", _on_isleme_olustur(X, olcekli=True)),
             ("model", LogisticRegression(
                 C=PARAMETRELER["lr_c"],
                 max_iter=PARAMETRELER["lr_max_iter"],
@@ -51,6 +76,7 @@ def _aday_olustur(ad):
         ])
     if ad == "rf":
         return Pipeline([
+            ("prep", _on_isleme_olustur(X, olcekli=False)),
             ("model", RandomForestClassifier(
                 n_estimators=PARAMETRELER["rf_n_estimators"],
                 max_depth=PARAMETRELER["rf_max_depth"],
@@ -60,6 +86,7 @@ def _aday_olustur(ad):
         ])
     if ad == "gbc":
         return Pipeline([
+            ("prep", _on_isleme_olustur(X, olcekli=False)),
             ("model", GradientBoostingClassifier(
                 n_estimators=PARAMETRELER["gbc_n_estimators"],
                 learning_rate=PARAMETRELER["gbc_learning_rate"],
@@ -73,11 +100,13 @@ def _aday_olustur(ad):
 
 def main():
     X, y, gruplar = veri_yukle(MODUL)
+    if not isinstance(X, pd.DataFrame):
+        X = pd.DataFrame(X)
 
     taban_sonuc = taban_olc(MODUL, X, y, gruplar)
 
     aday_adlari = ["lr", "rf", "gbc"]
-    aday_modelleri = {ad: _aday_olustur(ad) for ad in aday_adlari}
+    aday_modelleri = {ad: _aday_olustur(ad, X) for ad in aday_adlari}
     cv_sonuclari = {ad: cv_olc(MODUL, aday_modelleri[ad], X, y, gruplar) for ad in aday_adlari}
 
     skor_anahtari = "f1_macro" if "f1_macro" in next(iter(cv_sonuclari.values())) else next(iter(next(iter(cv_sonuclari.values())).keys()))
