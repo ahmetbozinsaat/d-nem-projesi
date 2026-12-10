@@ -1,0 +1,87 @@
+{
+  "modul": "sure",
+  "baslik": "Yapım Süresi Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sure_ay",
+  "birim": "ay",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 301.0,
+      "max": 3489.0,
+      "medyan": 1993.0
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Antalya"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 1.8711938367615426,
+    "rmse": 2.4051638628868854,
+    "r2": 0.8735390909960703
+  },
+  "taban": {
+    "mae": 5.6468875,
+    "rmse": 6.7656165588861885,
+    "r2": -0.0006488951417222832
+  },
+  "algoritma": "Ridge",
+  "parametreler": {
+    "alpha": 1.0,
+    "random_state": 42
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisindeki proje büyüklüğü, iş kalemleri, ekip kapasitesi, mevsimsel koşullar ve şantiye lojistiği aralıklarının dışındaki uç değerlerde süre tahmin güvenilirliği düşebilir.",
+    "Tahminler veri setindeki kayıtlarla sınırlıdır; detaylı iş programı (CPM/PERT), kaynak planlaması ve sahaya özel saha koşullarının yerine geçmez."
+  ],
+  "veri_ozeti": "d8749b0b1275ab4c2d4235f4a6a513e872c8c1abdc1133a3c0d4fe8b0370f63e",
+  "paket_no": 2023232024,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-10"
+}
