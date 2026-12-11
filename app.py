@@ -7,6 +7,17 @@ from core.arac import meta_oku, model_hazir_mi
 from core.moduller import MODULLER
 
 st.set_page_config(page_title="İnşaat Yapay Zekâ Aracı", layout="centered")
+st.markdown(
+    """
+    <style>
+    [data-testid="stSidebarNav"] a[aria-current="page"] {
+        background-color: rgba(56, 189, 248, 0.18);
+        color: #0284C7;
+        font-weight: 600;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,)
 st.title("İnşaat Mühendisliğinde Yapay Zekâ Aracı")
 st.caption("Dönem projesi: yedi tahmin modülü tek çatı altında. Soldaki menüden bir modül seçin.")
 
